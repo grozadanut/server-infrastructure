@@ -1,0 +1,42 @@
+services:
+  wikijs:
+    image: 'ghcr.io/requarks/wiki:3'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_URL_WIKIJS_3000
+      - 'ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}'
+      - 'ADMIN_PASS=${SERVICE_PASSWORD_ADMIN}'
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - 'DB_USER=${SERVICE_USER_POSTGRES}'
+      - 'DB_PASS=${SERVICE_PASSWORD_POSTGRES}'
+      - 'DB_NAME=${POSTGRESQL_DATABASE:-wiki-db}'
+    volumes:
+      - '/mnt/nextcloud/danut/files/Companies/paragon/wiki:/data/content'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'curl --fail http://localhost:3000 || exit 1'
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  postgres:
+    image: 'postgres:18-alpine'
+    environment:
+      - 'POSTGRES_DB=${POSTGRESQL_DATABASE:-wiki-db}'
+      - 'POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}'
+      - 'POSTGRES_USER=${SERVICE_USER_POSTGRES}'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}'
+      interval: 5s
+      timeout: 20s
+      retries: 10
+    logging:
+      driver: none
+    volumes:
+      - 'wikijs-postgresql-data:/var/lib/postgresql'
