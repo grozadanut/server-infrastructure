@@ -29,26 +29,26 @@
     opts: "iocharset=utf8,rw,credentials=/etc/storage-box-credentials.txt,uid=200,gid=200,file_mode=0660,dir_mode=0770"
     state: mounted
 
-- name: Create synapse storage box credentials file
+- name: Create wiki storage box credentials file
   ansible.builtin.copy:
-    dest: /etc/storage-box-synapse-credentials.txt
+    dest: /etc/storage-box-wiki-credentials.txt
     content: |
-      username={{ storagebox_synapse_user }}
-      password={{ storagebox_synapse_password }}
+      username={{ storagebox_wiki_user }}
+      password={{ storagebox_wiki_password }}
     owner: root
     group: root
     mode: '0600'
-- name: Ensure synapse mount entry exists in /etc/fstab
+- name: Ensure wiki mount entry exists in /etc/fstab
   ansible.builtin.lineinfile:
     path: /etc/fstab
-    regexp: '^{{ storagebox_synapse_url }}\s'
-    line: "{{ storagebox_synapse_url }} /synapse cifs iocharset=utf8,rw,credentials=/etc/storage-box-synapse-credentials.txt,uid=991,gid=991,file_mode=0665,dir_mode=0775 0 0"
+    regexp: '^{{ storagebox_wiki_url }}\s'
+    line: "{{ storagebox_wiki_url }} /wiki cifs iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0660,dir_mode=0770 0 0"
     state: present
     create: yes
-- name: Mount synapse storage box right now
+- name: Mount wiki storage box right now
   ansible.builtin.mount:
-    path: /synapse
-    src: "{{ storagebox_synapse_url }}"
+    path: /wiki
+    src: "{{ storagebox_wiki_url }}"
     fstype: cifs
-    opts: "iocharset=utf8,rw,credentials=/etc/storage-box-synapse-credentials.txt,uid=991,gid=991,file_mode=0665,dir_mode=0775"
+    opts: "iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0660,dir_mode=0770"
     state: mounted

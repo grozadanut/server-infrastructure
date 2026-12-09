@@ -31,8 +31,6 @@ postgresql_users:
     password: "{{ zitadel_password }}"
   - name: "{{ colibri_stat_db_user }}"
     password: "{{ colibri_stat_db_password }}"
-  - name: "{{ synapse_db_user }}"
-    password: "{{ synapse_db_password }}"
   - name: "{{ cafe_db_user }}"
     password: "{{ cafe_db_password }}"
   - name: "{{ fairy_db_user }}"
@@ -45,11 +43,6 @@ postgresql_databases:
     owner: "{{ zitadel_user }}"
   - name: colibri_stat_db
     owner: "{{ colibri_stat_db_user }}"
-  - name: synapse-db
-    owner: "{{ synapse_db_user }}"
-    lc_collate: "C"
-    lc_ctype: "C"
-    encoding: "UTF8"
   - name: cafe_db
     owner: "{{ cafe_db_user }}"
   - name: fairy_db
