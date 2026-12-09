@@ -42,7 +42,7 @@
   ansible.builtin.lineinfile:
     path: /etc/fstab
     regexp: '^{{ storagebox_wiki_url }}\s'
-    line: "{{ storagebox_wiki_url }} /wiki cifs iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0660,dir_mode=0770 0 0"
+    line: "{{ storagebox_wiki_url }} /wiki cifs iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0665,dir_mode=0775 0 0"
     state: present
     create: yes
 - name: Mount wiki storage box right now
@@ -50,5 +50,5 @@
     path: /wiki
     src: "{{ storagebox_wiki_url }}"
     fstype: cifs
-    opts: "iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0660,dir_mode=0770"
+    opts: "iocharset=utf8,rw,credentials=/etc/storage-box-wiki-credentials.txt,file_mode=0665,dir_mode=0775"
     state: mounted

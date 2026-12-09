@@ -14,7 +14,7 @@ services:
       - 'DB_PASS=${SERVICE_PASSWORD_POSTGRES}'
       - 'DB_NAME=${POSTGRESQL_DATABASE:-wiki-db}'
     volumes:
-      - '/mnt/nextcloud/danut/files/Companies/paragon/wiki:/data/content'
+      - '/wiki:/data/content'
     healthcheck:
       test:
         - CMD-SHELL
